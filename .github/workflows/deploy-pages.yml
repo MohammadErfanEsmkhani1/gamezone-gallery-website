@@ -121,10 +121,6 @@ jobs:
           path.write_text(html, encoding="utf-8")
           PY
 
-          echo "=== BASE CSS ==="
-          cat _site/css/style.css
-          echo "=== PAGE HTML ==="
-          cat _site/index.html
           ! grep -q 'Legend of Ario' _site/index.html
           grep -q 'Solar Radiance' _site/index.html
           grep -q 'preview-mobile.webp' _site/index.html
@@ -141,6 +137,9 @@ jobs:
           test -f _site/assets/images/gamezone-icon.png
           test -f _site/assets/images/profile1.webp
           test -f _site/css/gamezone-overrides.css
+          grep -q '@media (max-width: 420px)' _site/css/gamezone-overrides.css
+          grep -q '@media (max-width: 340px)' _site/css/gamezone-overrides.css
+          grep -q 'max-height: 560px' _site/css/gamezone-overrides.css
           test -f _site/index.html
           test -f _site/css/style.css
 
