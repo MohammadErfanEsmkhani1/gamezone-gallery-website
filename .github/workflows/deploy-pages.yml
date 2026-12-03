@@ -133,7 +133,7 @@ jobs:
           # Update SEO metadata and remove all remaining legacy studio branding.
           description = '<meta name="description" content="GameZone is an independent game development studio by Shayan Mohammadi. Discover and download Solar Radiance.">'
           html, description_count = re.subn(
-              r'<meta\\s+name="description"\\s+content="[^"]*"\\s*/?>',
+              r'<meta name="description" content="[^"]*">',
               description,
               html,
               count=1,
