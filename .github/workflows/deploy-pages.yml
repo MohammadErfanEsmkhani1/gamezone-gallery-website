@@ -1,4 +1,4 @@
-# Deploy the updated Shayan Mohammadi - GameZone hero heading.
+# Publish the Solar Radiance website archive to GitHub Pages.
 name: Publish website on GitHub Pages
 
 on:
