@@ -1,4 +1,4 @@
-# Publish the Solar Radiance website archive to GitHub Pages.
+# Publish the GameZone website to GitHub Pages.
 name: Publish website on GitHub Pages
 
 on:
