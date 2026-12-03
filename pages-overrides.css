@@ -29,18 +29,6 @@
   max-width: 100%;
 }
 
-.hero__logo {
-  width: auto;
-  min-height: 0;
-}
-
-.hero__logo img {
-  display: block;
-  width: clamp(88px, 9vw, 124px);
-  height: auto;
-  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.34));
-}
-
 .hero__tagline {
   max-width: min(92vw, 900px);
   padding: 0.72rem 1.35rem;
