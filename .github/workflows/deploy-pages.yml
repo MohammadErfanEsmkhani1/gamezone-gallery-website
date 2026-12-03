@@ -30,6 +30,8 @@ jobs:
         run: |
           mkdir -p _site
           unzip -o index.zip -d _site
+          sed -i 's/Legend of Ario/Solar Radiance/g' _site/index.html
+          ! grep -q 'Legend of Ario' _site/index.html
           test -f _site/index.html
           test -f _site/css/style.css
 
