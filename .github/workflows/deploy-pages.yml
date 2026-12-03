@@ -130,6 +130,21 @@ jobs:
                   raise SystemExit("Could not find the document head.")
               html = html.replace('</head>', favicon, 1)
 
+          # Update SEO metadata and remove all remaining legacy studio branding.
+          description = '<meta name="description" content="GameZone is an independent game development studio by Shayan Mohammadi. Discover and download Solar Radiance.">'
+          html, description_count = re.subn(
+              r'<meta\\s+name="description"\\s+content="[^"]*"\\s*/?>',
+              description,
+              html,
+              count=1,
+              flags=re.I,
+          )
+          if description_count != 1:
+              raise SystemExit("Could not update the SEO meta description.")
+          html = re.sub(r'AC Studio', 'GameZone', html, flags=re.I)
+          if re.search(r'AC Studio', html, flags=re.I):
+              raise SystemExit("Legacy AC Studio branding remains in the published HTML.")
+
           path.write_text(html, encoding="utf-8")
           PY
 
@@ -161,6 +176,8 @@ jobs:
           grep -Fq '<p class="footer-brand">GameZone</p>' _site/index.html
           grep -Fq 'href="mailto:gamezone.49087@gmail.com"' _site/index.html
           ! grep -Fq 'AC <span>Studio</span>' _site/index.html
+          grep -Fq 'GameZone is an independent game development studio by Shayan Mohammadi.' _site/index.html
+          ! grep -qi 'AC Studio' _site/index.html
           grep -q 'preview-mobile.webp' _site/index.html
           grep -q 'preview-desktop.webp' _site/index.html
           grep -q 'gamezone-icon.png' _site/index.html
