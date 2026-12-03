@@ -121,6 +121,10 @@ jobs:
           path.write_text(html, encoding="utf-8")
           PY
 
+          echo "=== BASE CSS ==="
+          cat _site/css/style.css
+          echo "=== PAGE HTML ==="
+          cat _site/index.html
           ! grep -q 'Legend of Ario' _site/index.html
           grep -q 'Solar Radiance' _site/index.html
           grep -q 'preview-mobile.webp' _site/index.html
