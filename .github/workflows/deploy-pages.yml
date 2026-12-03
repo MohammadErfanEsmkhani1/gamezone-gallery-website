@@ -79,7 +79,7 @@ jobs:
               raise SystemExit("Could not find the hero logo placeholder.")
 
           base_stylesheet = '<link rel="stylesheet" href="./css/style.css">'
-          extra_stylesheet = base_stylesheet + '\\n  <link rel="stylesheet" href="./css/gamezone-overrides.css">'
+          extra_stylesheet = base_stylesheet + chr(10) + '  <link rel="stylesheet" href="./css/gamezone-overrides.css">'
           if 'gamezone-overrides.css' not in html:
               if base_stylesheet not in html:
                   raise SystemExit("Could not find the base stylesheet link.")
@@ -107,7 +107,7 @@ jobs:
           target = next((a for a in anchors if "download" in a.lower()), None)
           if target is None:
               raise SystemExit("Could not find the download button; deployment stopped safely.")
-          updated = re.sub(r'href=(["\\']).*?\\1', 'href="' + url + '"', target, count=1, flags=re.I | re.S)
+          updated = re.sub(r'href="[^"]*"', 'href="' + url + '"', target, count=1, flags=re.I | re.S)
           if updated == target:
               raise SystemExit("Could not update the download button href; deployment stopped safely.")
           html = html.replace(target, updated, 1)
