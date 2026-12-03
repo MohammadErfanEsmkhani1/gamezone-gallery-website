@@ -126,10 +126,6 @@
     gap: 1rem;
   }
 
-  .hero__logo img {
-    width: clamp(78px, 22vw, 100px);
-  }
-
   .hero__tagline {
     max-width: min(92vw, 520px);
     padding: 0.72rem 1rem;
