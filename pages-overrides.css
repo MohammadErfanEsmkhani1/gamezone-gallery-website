@@ -459,3 +459,25 @@
     margin-bottom: 2rem;
   }
 }
+
+/* Contact email: clear, readable and consistent with GameZone's aqua accent. */
+.footer-email a {
+  color: var(--aqua);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(121, 225, 227, 0.45);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.footer-email a:hover {
+  color: var(--white);
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 420px) {
+  .footer-email {
+    max-width: 100%;
+    font-size: 0.9rem;
+  }
+}

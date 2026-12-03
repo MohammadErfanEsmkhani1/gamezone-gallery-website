@@ -64,6 +64,36 @@ jobs:
           if portrait_count != 1:
               raise SystemExit("Could not find the developer portrait slot in About Me.")
 
+          # Replace the developer biography with the text supplied by the site owner.
+          bio = """<div class="bio">
+                    <p>Hello! My name is Shayan, and I am a developer.</p>
+                    <p>I currently use GDScript for coding, and for future projects, I plan to use JavaScript or Python whenever possible.</p>
+                    <p>My skills in music production, 3D modeling, 2D texture design, and animation enabled me to establish my own indie game studio, where I was able to develop and release my very first game.</p>
+                    <p>I have about 3 to 4 years of experience in the field.</p>
+                    <p>I hope you enjoy my game.</p>
+                  </div>"""
+          html, bio_count = re.subn(
+              r'<div class="bio">.*?</div>',
+              bio,
+              html,
+              count=1,
+              flags=re.S,
+          )
+          if bio_count != 1:
+              raise SystemExit("Could not find the developer biography section.")
+
+          # Update the contact footer brand and add the clickable email address.
+          old_brand = '<p class="footer-brand">AC <span>Studio</span></p>'
+          if old_brand not in html:
+              raise SystemExit("Could not find the footer studio brand.")
+          html = html.replace(old_brand, '<p class="footer-brand">GameZone</p>', 1)
+
+          email_pattern = r'<!-- TODO: Add contact details here.*?-->'
+          email_markup = '<p class="footer-text footer-email">Email: <a href="mailto:gamezone.49087@gmail.com">gamezone.49087@gmail.com</a></p>'
+          html, email_count = re.subn(email_pattern, lambda match: email_markup, html, count=1, flags=re.S)
+          if email_count != 1:
+              raise SystemExit("Could not find the footer contact placeholder.")
+
           # Keep the hero clean: remove the unused logo placeholder entirely.
           html, logo_count = re.subn(r'<div class="hero__logo">.*?</div>', '', html, count=1, flags=re.S)
           if logo_count != 1:
@@ -123,6 +153,14 @@ jobs:
 
           ! grep -q 'Legend of Ario' _site/index.html
           grep -q 'Solar Radiance' _site/index.html
+          grep -Fq 'Hello! My name is Shayan, and I am a developer.' _site/index.html
+          grep -Fq 'I currently use GDScript for coding' _site/index.html
+          grep -Fq 'My skills in music production, 3D modeling, 2D texture design, and animation' _site/index.html
+          grep -Fq 'I have about 3 to 4 years of experience in the field.' _site/index.html
+          grep -Fq 'I hope you enjoy my game.' _site/index.html
+          grep -Fq '<p class="footer-brand">GameZone</p>' _site/index.html
+          grep -Fq 'href="mailto:gamezone.49087@gmail.com"' _site/index.html
+          ! grep -Fq 'AC <span>Studio</span>' _site/index.html
           grep -q 'preview-mobile.webp' _site/index.html
           grep -q 'preview-desktop.webp' _site/index.html
           grep -q 'gamezone-icon.png' _site/index.html
