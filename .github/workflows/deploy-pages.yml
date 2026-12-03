@@ -31,6 +31,72 @@ jobs:
           mkdir -p _site
           unzip -o index.zip -d _site
           sed -i 's/Legend of Ario/Solar Radiance/g' _site/index.html
+
+          # Publish the image assets uploaded to public/.
+          mkdir -p _site/assets/images
+          cp public/preview-desktop.webp _site/assets/images/
+          cp public/preview-mobile.webp _site/assets/images/
+          cp public/download-desktop.webp _site/assets/images/
+          cp public/download-mobile.webp _site/assets/images/
+          cp public/gamezone-icon.png _site/assets/images/
+          cp pages-overrides.css _site/css/gamezone-overrides.css
+
+          # Place the matching desktop/mobile artwork and GameZone icon in the page.
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          path = Path("_site/index.html")
+          html = path.read_text(encoding="utf-8")
+
+          hero_background = '''<div class="hero__background" aria-hidden="true">
+                  <picture>
+                    <source media="(max-width: 767px)" srcset="./assets/images/preview-mobile.webp">
+                    <img src="./assets/images/preview-desktop.webp" alt="" width="1672" height="941" fetchpriority="high">
+                  </picture>
+                </div>'''
+          html, background_count = re.subn(
+              r'<div class="hero__background" aria-hidden="true">.*?</div>',
+              hero_background,
+              html,
+              count=1,
+              flags=re.S,
+          )
+          if background_count != 1:
+              raise SystemExit("Could not find the hero background placeholder.")
+
+          hero_logo = '''<div class="hero__logo">
+                  <img src="./assets/images/gamezone-icon.png" alt="" width="512" height="512">
+                </div>'''
+          html, logo_count = re.subn(
+              r'<div class="hero__logo">.*?</div>',
+              hero_logo,
+              html,
+              count=1,
+              flags=re.S,
+          )
+          if logo_count != 1:
+              raise SystemExit("Could not find the hero logo placeholder.")
+
+          base_stylesheet = '<link rel="stylesheet" href="./css/style.css">'
+          extra_stylesheet = base_stylesheet + '\\n  <link rel="stylesheet" href="./css/gamezone-overrides.css">'
+          if 'gamezone-overrides.css' not in html:
+              if base_stylesheet not in html:
+                  raise SystemExit("Could not find the base stylesheet link.")
+              html = html.replace(base_stylesheet, extra_stylesheet, 1)
+
+          if 'assets/images/gamezone-icon.png' not in html:
+              favicon = '''  <link rel="icon" type="image/png" sizes="512x512" href="./assets/images/gamezone-icon.png">
+            <link rel="apple-touch-icon" href="./assets/images/gamezone-icon.png">
+          </head>'''
+              if '</head>' not in html:
+                  raise SystemExit("Could not find the document head.")
+              html = html.replace('</head>', favicon, 1)
+
+          path.write_text(html, encoding="utf-8")
+          PY
+
+          # Keep the release download link connected to the published asset.
           python3 - <<'PY'
           import re
           from pathlib import Path
@@ -41,14 +107,24 @@ jobs:
           target = next((a for a in anchors if "download" in a.lower()), None)
           if target is None:
               raise SystemExit("Could not find the download button; deployment stopped safely.")
-          updated = re.sub(r'href=(["\']).*?\1', 'href="' + url + '"', target, count=1, flags=re.I | re.S)
+          updated = re.sub(r'href=(["\\']).*?\\1', 'href="' + url + '"', target, count=1, flags=re.I | re.S)
           if updated == target:
               raise SystemExit("Could not update the download button href; deployment stopped safely.")
           html = html.replace(target, updated, 1)
           path.write_text(html, encoding="utf-8")
           PY
+
           ! grep -q 'Legend of Ario' _site/index.html
+          grep -q 'Solar Radiance' _site/index.html
+          grep -q 'preview-mobile.webp' _site/index.html
+          grep -q 'preview-desktop.webp' _site/index.html
+          grep -q 'gamezone-icon.png' _site/index.html
+          grep -q 'gamezone-overrides.css' _site/index.html
           grep -q 'https://github.com/MohammadErfanEsmkhani1/gamezone-gallery-website/releases/download/v1.0.0/Solar.Radiance.rar' _site/index.html
+          test -f _site/assets/images/download-desktop.webp
+          test -f _site/assets/images/download-mobile.webp
+          test -f _site/assets/images/gamezone-icon.png
+          test -f _site/css/gamezone-overrides.css
           test -f _site/index.html
           test -f _site/css/style.css
 
