@@ -1,4 +1,4 @@
-# Build and publish the latest single-developer site ZIP.
+# Deploy the updated Shayan Mohammadi - GameZone hero heading.
 name: Publish website on GitHub Pages
 
 on:
