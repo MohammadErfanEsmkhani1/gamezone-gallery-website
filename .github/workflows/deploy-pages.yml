@@ -1,3 +1,4 @@
+# Trigger a fresh Pages deployment after a runner startup failure.
 name: Publish website on GitHub Pages
 
 on:
