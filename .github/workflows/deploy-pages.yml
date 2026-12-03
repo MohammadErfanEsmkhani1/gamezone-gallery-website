@@ -31,7 +31,20 @@ jobs:
           mkdir -p _site
           unzip -o index.zip -d _site
           sed -i 's/Legend of Ario/Solar Radiance/g' _site/index.html
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          path = Path("_site/index.html")
+          html = path.read_text(encoding="utf-8")
+          url = "https://github.com/MohammadErfanEsmkhani1/gamezone-gallery-website/releases/download/v1.0.0/Solar.Radiance.rar"
+          pattern = re.compile(r'(<a\\b[^>]*\\bhref=["\\'])[^"\\']*(["\\'][^>]*>.*?download.*?</a>)', re.I | re.S)
+          html, count = pattern.subn(lambda m: m.group(1) + url + m.group(2), html, count=1)
+          if count != 1:
+              raise SystemExit("Could not find the download link in index.html; deployment stopped safely.")
+          path.write_text(html, encoding="utf-8")
+          PY
           ! grep -q 'Legend of Ario' _site/index.html
+          grep -q 'https://github.com/MohammadErfanEsmkhani1/gamezone-gallery-website/releases/download/v1.0.0/Solar.Radiance.rar' _site/index.html
           test -f _site/index.html
           test -f _site/css/style.css
 
